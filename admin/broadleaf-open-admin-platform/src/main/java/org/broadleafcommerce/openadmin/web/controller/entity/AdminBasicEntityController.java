@@ -1430,6 +1430,8 @@ public class AdminBasicEntityController extends AdminAbstractController {
         );
         Entity savedEntity = persistenceResponse.getEntity();
         entityFormValidator.validate(entityForm, savedEntity, result);
+        postAddSubCollectionEntityHook(
+                request, response, model, pathVars, id, collectionField, entityForm, result, persistenceResponse);
 
         if (result.hasErrors()) {
             FieldMetadata md = collectionProperty.getMetadata();
@@ -1459,6 +1461,20 @@ public class AdminBasicEntityController extends AdminAbstractController {
         model.addAttribute("actualEntityId", id);
         setModelAttributes(model, sectionKey);
         return "views/standaloneListGrid";
+    }
+
+    protected void postAddSubCollectionEntityHook(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            Model model,
+            Map<String, String> pathVars,
+            String id,
+            String collectionField,
+            EntityForm entityForm,
+            BindingResult result,
+            PersistenceResponse persistenceResponse)
+            throws ServiceException {
+        // hook for extensions
     }
 
     @RequestMapping(value = "/{id}/{collectionField:[^0-9].*}/addEmpty", method = RequestMethod.POST)
@@ -2225,6 +2241,8 @@ public class AdminBasicEntityController extends AdminAbstractController {
         );
         Entity savedEntity = persistenceResponse.getEntity();
         entityFormValidator.validate(entityForm, savedEntity, result);
+        postUpdateSubCollectionEntityHook(
+                request, response, model, pathVars, id, collectionField, collectionItemId, entityForm, alternateId, result, persistenceResponse);
 
         if (result.hasErrors()) {
             return showViewUpdateCollection(
@@ -2251,6 +2269,22 @@ public class AdminBasicEntityController extends AdminAbstractController {
         model.addAttribute("currentUrl", request.getRequestURL().toString());
         setModelAttributes(model, sectionKey);
         return "views/standaloneListGrid";
+    }
+
+    protected void postUpdateSubCollectionEntityHook(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            Model model,
+            Map<String, String> pathVars,
+            String id,
+            String collectionField,
+            String collectionItemId,
+            EntityForm entityForm,
+            String alternateId,
+            BindingResult result,
+            PersistenceResponse persistenceResponse)
+            throws ServiceException {
+        // hook for extensions
     }
 
     @RequestMapping(value = "/{id}/{collectionField:[^0-9].*}/{collectionItemId}/sequence", method = RequestMethod.POST)
