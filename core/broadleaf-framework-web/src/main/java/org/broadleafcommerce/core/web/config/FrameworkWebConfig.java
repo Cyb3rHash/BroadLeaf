@@ -29,7 +29,7 @@ import org.broadleafcommerce.presentation.condition.ConditionalOnTemplating;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.config.ListFactoryBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.web.servlet.filter.OrderedRequestContextFilter;
+//import org.springframework.boot.web.servlet.filter.OrderedRequestContextFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.filter.RequestContextFilter;
@@ -49,12 +49,13 @@ public class FrameworkWebConfig {
      *
      * @return the RequestFilter bean
      */
-    @Bean
-    public RequestContextFilter blRequestContextFilter() {
-        OrderedRequestContextFilter filter = new OrderedRequestContextFilter();
-        filter.setOrder(FilterOrdered.PRE_SECURITY_HIGH - 1000);
-        return filter;
-    }
+    //FIXME OrderedRequestContextFilter deprecated
+//    @Bean
+//    public RequestContextFilter blRequestContextFilter() {
+//        OrderedRequestContextFilter filter = new OrderedRequestContextFilter();
+//        filter.setOrder(FilterOrdered.PRE_SECURITY_HIGH - 1000);
+//        return filter;
+//    }
 
     @Bean
     @ConditionalOnTemplating
