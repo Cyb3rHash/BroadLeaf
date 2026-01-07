@@ -151,6 +151,11 @@ public class FrameworkControllerHandlerMapping extends RequestMappingHandlerMapp
             public String[] produces() {
                 return frameworkMapping.produces();
             }
+            //FIXME RequestMappingHandlerMapping changed
+            @Override
+            public String version() {
+                return "";
+            }
 
             @Override
             public Class<? extends Annotation> annotationType() {
